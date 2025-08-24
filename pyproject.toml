@@ -1,0 +1,9 @@
+[project]
+name = "aiida-quickstart"
+version = "0.1.0"
+description = "ajjackson's scripts and config to get aiida running on STFC cloud"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "aiida-core>=2.7.1",
+]
