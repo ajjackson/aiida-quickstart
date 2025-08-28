@@ -1,0 +1,7 @@
+---
+description: "Quantum Espresso (local slurm, micromamba)"
+with_mpi: true
+computer: "conda-slurm-dft"
+label: "qe"
+filepath_executable: "pw.x"
+default_calc_job_plugin: "quantumespresso.pw"
