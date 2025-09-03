@@ -46,3 +46,17 @@ setup-qe:
   uv run verdi code create core.code.installed --config config/code-qe-conda.yml --non-interactive
   uv run aiida-pseudo install sssp -p efficiency
   uv run aiida-pseudo install sssp -p precision
+
+# Install all-PAW pseudopotential families
+setup-qe-paw:
+  #!/usr/bin/env fish
+
+  git clone https://github.com/ajjackson/qe_pseudopotentials --depth=1
+  for XC in b86bpbe pbe pbesol
+      set TARFILE qe_pseudopotentials/archives/pslibrary-1.0.0-paw-$XC-high.tar.gz
+      set JSONFILE qe_pseudopotentials/archives/pslibrary-1.0.0-paw-$XC-high.json
+
+      uv run aiida-pseudo install family $TARFILE $XC/PAW -P pseudo.upf -F pseudo.family.cutoffs
+      uv run aiida-pseudo family cutoffs set -s balanced $XC/PAW $JSONFILE
+  end
+
