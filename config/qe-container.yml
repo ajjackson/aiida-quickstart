@@ -1,0 +1,9 @@
+---
+description: "Quantum Espresso (local slurm, micromamba openmpi, apptainer SIF)"
+with_mpi: true
+computer: "conda-slurm-openmpi"
+label: "qe"
+filepath_executable: "pw.x"
+engine_command: "singularity exec {image_name}"
+image_name: "/home/prg49555/src/qe-containers/espresso.sif"
+default_calc_job_plugin: "quantumespresso.pw"
